@@ -1,0 +1,8 @@
+bin/opencode-bin
+config/*
+
+## backup files
+*.orig
+*~
+*.log
+*.bk
