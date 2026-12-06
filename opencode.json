@@ -1,0 +1,131 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "disabled_providers": ["opencode"],
+  "tools": {
+    "todowrite": true,
+    "todoread": true
+  },
+  "model": "strata/Qwen3.8-Flash-Next",
+  "small_model": "strata/Qwen3.8-Flash-Next",
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "keep": {
+      "tokens": 15000
+    },
+    "buffer": "15%"
+  },
+  "agents": {
+    "compaction": {
+      "model": "strata/Qwen3.8-Flash-Next"
+    }
+  },
+  "providers": {
+    "strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Local Strata (:8001)",
+      "settings": {
+        "baseURL": "http://localhost:8001/v1",
+        "apiKey": "not-needed-local-strata-key",
+        "timeout": false,
+        "headerTimeout": false,
+        "chunkTimeout": 600000
+      },
+      "models": {
+        "Qwen3.8-Flash-Next": {
+          "name": "Qwen3.8-Flash-Next 125B (Strata)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 131072,
+            "input": 114688,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "vllm": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Local vLLM (:8000)",
+      "settings": {
+        "baseURL": "http://localhost:8000/v1",
+        "apiKey": "not-needed",
+        "timeout": 300000,
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "Qwen3-Coder-30B-A3B-Instruct-FP8": {
+          "name": "Qwen3-Coder-30B-A3B FP8 (vLLM)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 65536,
+            "input": 49152,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "ktransformers": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Local KTransformers (:8002)",
+      "settings": {
+        "baseURL": "http://localhost:8002/v1",
+        "apiKey": "not-needed",
+        "timeout": false,
+        "headerTimeout": false,
+        "chunkTimeout": 600000
+      },
+      "models": {
+        "Qwen3-Coder-Next-FP8": {
+          "name": "Qwen3-Coder-Next 80B FP8 (KTransformers)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 131072,
+            "input": 114688,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "ollama": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Local Ollama (:11434)",
+      "settings": {
+        "baseURL": "http://localhost:11434/v1",
+        "apiKey": "not-needed"
+      },
+      "models": {
+        "qwen3-coder:30b": {
+          "name": "Qwen3-Coder 30B (Ollama)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "input": 24576,
+            "output": 8192
+          }
+        },
+        "huihui_ai/Qwen3.8-abliterated:latest": {
+          "name": "Qwen3.8-Abliterated 27B (Ollama)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "input": 24576,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}
